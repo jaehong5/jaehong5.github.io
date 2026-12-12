@@ -1,19 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <defs>
-    <pattern id="bg-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1a1d16" stroke-width="1.5" stroke-opacity="0.18" />
-    </pattern>
-    <filter id="accent-glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#3d6b1f" flood-opacity="0.35" />
-      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ecead8" flood-opacity="0.35" />
-    </filter>
-  </defs>
-
-  <rect width="512" height="512" fill="#ecead8" />
-
-  <rect width="512" height="512" fill="url(#bg-grid)" />
-
-  <rect x="130" y="80" width="40" height="6" fill="#3d6b1f" />
-
-  <path d="M 150 120 L 360 120 L 360 330 A 60 60 0 0 1 300 390 L 150 390 A 20 20 0 0 1 130 370 L 130 270 L 200 270 L 200 320 L 290 320 L 290 190 L 150 190 Z" fill="#4b4646" filter="url(#accent-glow)" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#101217"/>
+  <path d="M23 17v18a8 8 0 0 1-15.7 2" fill="none" stroke="#fff" stroke-width="6"/>
+  <circle cx="42" cy="30" r="11" fill="none" stroke="#fff" stroke-width="6"/>
+  <circle cx="55" cy="45" r="4" fill="#5384ff"/>
 </svg>

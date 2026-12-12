@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Example edge software architecture</title>
+  <desc id="desc">An edge application uses ROS 2 on embedded Linux and a system on a chip. One ROS 2 node publishes a message via DDS to two subscribers.</desc>
+  <style>
+    .roles { fill: #445471; font-size: 14px; letter-spacing: 1.5px; font-family: ui-monospace, monospace; }
+    .names { font-family: Arial, Helvetica, "Liberation Sans", sans-serif; fill: #151e33; font-weight: 600; font-size: 24px; letter-spacing: -.85px; }
+    @media (max-width: 610px) {
+      .drawing { transform: translateX(-25px); }
+      .labels { transform: translateX(-36px); }
+      .leaders { transform: scaleX(.79); }
+      .roles { font-size: 17px; }
+      .names { font-size: 27px; }
+    }
+    @media (max-width: 450px) {
+      .drawing { transform: translateX(-53px); }
+      .labels { transform: translateX(-74px); }
+      .leaders { transform: scaleX(.6); }
+      .roles { font-size: 21px; transform: translateY(-3px); }
+      .names { font-size: 33px; transform: translateY(5px); }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      #trace:target { display: inline; }
+      .message { animation: deliver 1s linear .45s; }
+      .message.near { animation-delay: 1.45s; animation-duration: .55s; }
+      .message.far { animation-delay: 1.45s; }
+      @keyframes deliver {
+        0% { stroke-dashoffset: 0; opacity: 0; }
+        7%, 93% { opacity: 1; }
+        100% { stroke-dashoffset: -100; opacity: 0; }
+      }
+    }
+  </style>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#bec9db"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".55" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="perimeter">
+      <rect x="-30" y="-40" width="560" height="560" fill="url(#fade)"/>
+    </mask>
+    <path id="plane" d="M-174 -5L-12 -78Q0 -83.5 12 -78L174 -5Q185 0 174 5L12 78Q0 83.5 -12 78L-174 5Q-185 0 -174 -5Z"/>
+    <path id="edge" d="M-179.5 0v7q0 2.5 5.5 5l162 73q12 5.5 24 0l162-73q5.5-2.5 5.5-5V0L0 73Z"/>
+    <g id="pin">
+      <circle r="5" fill="#f8f9fb" stroke="#204cec" stroke-width="2"/>
+      <circle r="1.75" fill="#204cec"/>
+    </g>
+    <ellipse id="port" rx="9" ry="6" fill="#204cec" stroke="#f5f8ff" stroke-width="2.5"/>
+    <g id="node" stroke-width="1.75" stroke="#204cec">
+      <path d="M-22 0v6L0 16 22 6V0" fill="#b9cfff"/>
+      <path d="M-22 0 0-10 22 0 0 10Z" fill="#fff"/>
+    </g>
+    <g id="delivery" stroke-linecap="round" stroke-dasharray=".1 110">
+      <path class="message" opacity="0" pathLength="100" d="M150 163V238L250 274"/>
+      <path class="message near" opacity="0" pathLength="100" d="M250 274V199"/>
+      <path class="message far" opacity="0" pathLength="100" d="M250 274L350 238V162"/>
+    </g>
+  </defs>
+  <g class="drawing">
+    <rect width="520" height="480" fill="url(#dots)" mask="url(#perimeter)"/>
+    <path stroke="#afbed5" stroke-dasharray="4 5" d="M70 36V432M430 36V432M40 382l108 41M460 382l-108 41M40 94l108-41M460 94 352 53"/>
+    <g transform="translate(250 394) scale(1 .84)" stroke="#16203b" stroke-width="1.6">
+      <use href="#edge" fill="#111827"/>
+      <use href="#plane" fill="#202d48"/>
+      <path stroke="#6d7fa2" stroke-width="1.1" d="M-150 0 0 67.6 150 0M-112 0 0 50.5 112 0M-74 0 0 33.35 74 0"/>
+      <path stroke="#6288ff" stroke-width="2" d="M-131 0 0 59 131 0"/>
+      <path stroke="#c0ceeb" stroke-width="2.8" stroke-linecap="round" d="M-96 29h.1m6.8 3h.1m6.8 3h.1"/>
+    </g>
+    <g transform="translate(250 316) scale(1 .84)" stroke="#657794" stroke-width="1.5">
+      <use href="#edge" fill="#dbe2f2"/>
+      <use href="#plane" fill="#f8fbff"/>
+      <g stroke="#9aaec9" stroke-width="1.2">
+        <path d="M-145 0 0 65.3 145 0M-112.8 0 0 50.8 112.8 0M-80.6 0 0 36.3 80.6 0"/>
+        <path d="M-108.75 16.3l32.2-14.5M-72.5 32.65l32.2-14.5M-36.25 49l32.2-14.5
+          M36.25 49l-32.2-14.5M72.5 32.65l-32.2-14.5M108.75 16.3l-32.2-14.5"/>
+      </g>
+    </g>
+    <g transform="translate(250 238) scale(1 .84)" stroke="#204cec" stroke-width="1.6">
+      <use href="#edge" fill="#bcd0ff"/>
+      <use href="#plane" fill="#ecf2ff"/>
+      <path stroke-width="3" d="M-100 0-10 40Q0 45 10 40L100 0"/>
+      <use href="#port" x="-100"/>
+      <use href="#port" y="43"/>
+      <use href="#port" x="100"/>
+    </g>
+    <g transform="translate(250 160) scale(1 .84)" stroke="#204cec" stroke-width="1.6">
+      <use href="#edge" fill="#d3dfff"/>
+      <use href="#plane" fill="#fff"/>
+      <use href="#node" x="-100"/>
+      <path fill="#204cec" d="M-120 0-100-9-80 0-100 9Z" stroke="none"/>
+      <use href="#node" y="45"/>
+      <use href="#node" x="100"/>
+    </g>
+    <g transform="translate(250 82) scale(1 .84)" stroke="#133fc9" stroke-width="1.6">
+      <use href="#edge" fill="#133fc9"/>
+      <use href="#plane" fill="#204cec"/>
+      <path stroke="#5382ff" stroke-width="1.2" d="M-152 0 0 -68.5 152 0 0 68.5Z"/>
+      <path d="M-25 -18-55 0-25 18M25 -18 55 0 25 18M9 -25-9 25" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+    </g>
+    <g stroke="#204cec" stroke-width="1.75" stroke-dasharray="4 4">
+      <path d="M150 174V233M250 212V270M350 174V233"/>
+    </g>
+    <path fill="#204cec" d="M145 214h10l-5 9zM245 257h10l-5-9zM345 218h10l-5-9z"/>
+    <g id="trace" display="none">
+      <use href="#delivery" stroke="white" stroke-width="13"/>
+      <use href="#delivery" stroke="#183dc8" stroke-width="8"/>
+    </g>
+    <g transform="translate(430 0)">
+      <path class="leaders" stroke="#647490" stroke-width="1.4" d="M0 82h52M0 160h52M0 238h52M0 316h52M0 394h52"/>
+    </g>
+    <use href="#pin" x="430" y="82"/>
+    <use href="#pin" x="430" y="160"/>
+    <use href="#pin" x="430" y="238"/>
+    <use href="#pin" x="430" y="316"/>
+    <use href="#pin" x="430" y="394"/>
+  </g>
+  <g class="labels">
+    <g class="roles">
+      <text x="498" y="72">APPLICATION</text>
+      <text x="498" y="150">FRAMEWORK</text>
+      <text x="498" y="228">MIDDLEWARE</text>
+      <text x="498" y="306">OPERATING SYSTEM</text>
+      <text x="498" y="384">HARDWARE</text>
+    </g>
+    <g class="names">
+      <text x="497" y="100">Edge software</text>
+      <text x="497" y="178">ROS 2</text>
+      <text x="497" y="256">DDS</text>
+      <text x="497" y="334">Embedded Linux</text>
+      <text x="497" y="412">SoC</text>
+    </g>
+  </g>
+</svg>
