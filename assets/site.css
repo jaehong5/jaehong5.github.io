@@ -130,17 +130,6 @@ img, svg { display: block; }
   background: var(--highlight);
   box-shadow: 0 0 6px var(--glow);
 }
-.issue {
-  display: grid;
-  align-items: center;
-  gap: 2px;
-  margin-left: 16px;
-  font-size: 16px;
-  font-weight: 680;
-  letter-spacing: -0.03em;
-  line-height: 1.35;
-}
-.issue span { color: var(--muted); font: 11.5px/1.35 var(--mono); letter-spacing: -0.015em; }
 nav {
   display: flex;
   align-items: center;
@@ -271,13 +260,14 @@ h1 {
 .profile-facts {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 31.7% 1fr;
+  grid-template-columns: 36% 1fr;
   padding-top: clamp(24px, 2.25vw, 34px);
   border-top: 1px solid var(--hairline);
   box-shadow: inset 0 1px #ffffffdc;
   font: 590 clamp(15px, 1.26vw, 18px)/1.4 var(--sans);
   letter-spacing: -0.03em;
 }
+.profile-facts > div { padding-right: 1em; text-wrap: balance; }
 .profile-facts dl { display: grid; grid-template-columns: 1fr 1.16fr 0.87fr; }
 .profile-facts dl > div {
   padding-left: clamp(20px, 2.2vw, 36px);
@@ -292,7 +282,7 @@ h1 {
   color: var(--muted);
 }
 .panel-kicker { display: flex; align-items: center; gap: 10px; color: var(--accent); }
-.panel-kicker::before, .status::before {
+.panel-kicker::before {
   content: "";
   width: 7px;
   height: 7px;
@@ -337,14 +327,14 @@ h2 {
   letter-spacing: -0.049em;
   text-wrap: balance;
 }
-.profile-section h2 span { display: block; color: var(--accent); }
+h2 span, .note-heading cite { color: var(--accent); }
 .lede {
   max-width: 40ch;
   font-size: clamp(21px, 1.85vw, 28px);
   line-height: 1.42;
   font-weight: 560;
   letter-spacing: -0.028em;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .supporting, .career-item p, .contact-copy > p:last-child, .note-heading > p:last-child {
   color: var(--text);
@@ -355,7 +345,6 @@ h2 {
   text-wrap: pretty;
 }
 .supporting { margin-top: 17px; }
-.supporting + .supporting { margin-top: 10px; }
 .topic-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -394,19 +383,8 @@ h2 {
 }
 .previous-role { color: var(--muted); font-size: clamp(18px, 1.5vw, 22px); font-weight: 560; letter-spacing: -0.02em; }
 .previous-role svg { height: 32px; margin-block: 14px; color: var(--accent); }
-#experience-title span { display: block; color: var(--accent); text-transform: capitalize; }
-.experience-section .supporting { max-width: 27ch; }
-.career-list { --indent: 32px; position: relative; padding-left: var(--indent); }
-.career-list::before {
-  content: "";
-  position: absolute;
-  top: 15px;
-  bottom: 52px;
-  left: 5px;
-  width: 5px;
-  box-shadow: var(--groove);
-  border-radius: 4px;
-}
+#experience-title span { display: block; text-transform: capitalize; }
+.career-list { --indent: 32px; padding-left: var(--indent); }
 .career-item {
   --space: clamp(24px, 2.1vw, 34px);
   --marker-offset: 8px;
@@ -419,8 +397,20 @@ h2 {
 .career-item:first-child { padding-top: 0; }
 .career-item:last-child { padding-bottom: 0; }
 .career-item + .career-item { border-top: 1px solid var(--hairline); box-shadow: inset 0 1px #fff; }
+.career-item::after {
+  content: "";
+  position: absolute;
+  left: calc(5px - var(--indent));
+  top: -1px;
+  bottom: 0;
+  width: 5px;
+  box-shadow: var(--groove);
+}
+.career-item:first-child::after { top: calc(var(--marker-offset) + 7px); }
+.career-item:last-child::after { bottom: auto; height: calc(var(--space) + var(--marker-offset) + 8px); }
 .career-item::before {
   content: "";
+  z-index: 1;
   position: absolute;
   left: calc(-1 * var(--indent));
   top: calc(var(--space) + var(--marker-offset));
@@ -453,10 +443,11 @@ h3 {
   letter-spacing: -0.039em;
   text-wrap: balance;
 }
+.career-item > h3 { margin: 0; }
 .career-item p { max-width: 54ch; }
 
 .note-heading h2 { font-size: clamp(45px, 5vw, 75px); }
-.note-heading em { color: var(--accent); font-style: inherit; }
+.note-heading cite { font-style: normal; }
 .note-heading > p:last-child { max-width: 29ch; margin-top: 24px; }
 .poem-opening, blockquote p {
   font: 420 clamp(25px, 2.05vw, 31px)/1.48 var(--serif);
@@ -491,7 +482,6 @@ h3 {
 .poem-details[open] summary::after { transform: rotate(45deg); }
 blockquote { margin-top: 36px; border-top: 1px solid var(--line); }
 blockquote p { margin-top: 28px; font-size: clamp(21px, 1.6vw, 25px); line-height: 1.56; letter-spacing: 0; color: var(--text); }
-cite { display: block; margin-top: 36px; color: var(--accent); font: 14px/1.5 var(--mono); }
 
 .contact-section { grid-template-columns: 46% 44%; align-items: center; }
 .contact-copy > p:last-child { margin-top: 24px; max-width: 39ch; }
@@ -518,8 +508,7 @@ cite { display: block; margin-top: 36px; color: var(--accent); font: 14px/1.5 va
   padding: 4px 10px 36px;
   color: var(--muted);
 }
-.status { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; }
-.to-top { width: 44px; height: 44px; font-size: 18px; }
+.to-top { margin-left: auto; width: 44px; height: 44px; font-size: 18px; }
 .to-top .icon { transform: rotate(-45deg); }
 
 @media screen and (max-width: 1100px) {
@@ -530,7 +519,7 @@ cite { display: block; margin-top: 36px; color: var(--accent); font: 14px/1.5 va
   .hero-intro { max-width: 17em; }
   .socials { gap: 16px; margin-top: 24px; }
   .socials a { width: 44px; height: 44px; font-size: 20px; }
-  .profile-facts { font-size: 1.52vw; }
+  .profile-facts { grid-template-columns: 37% 1fr; font-size: 1.52vw; }
   .profile-facts dl > div { padding-left: 1.8vw; }
   .split { grid-template-columns: 36% 59%; }
   .contact-section { grid-template-columns: 46% 47%; }
@@ -547,12 +536,10 @@ cite { display: block; margin-top: 36px; color: var(--accent); font: 14px/1.5 va
     border-left: 1px solid #a6abba;
     font-size: 13px;
   }
-  .career-list::before { bottom: 80px; }
 }
 
 @media screen and (max-width: 900px) {
   :root { --pad: 3.6vw; --gutter: 3.8vw; --spacing: 34px; --header: 90px; --gap: 26px; --radius: 28px; }
-  .issue { align-items: start; }
   .hero-intro { font-size: 17px; margin-top: 15px; }
   .profile-facts {
     font-size: 14px;
@@ -572,7 +559,6 @@ cite { display: block; margin-top: 36px; color: var(--accent); font: 14px/1.5 va
     border-top: 1px solid var(--hairline);
     box-shadow: inset 0 1px #fff;
   }
-  .profile-facts > div { grid-template-columns: auto 1fr; gap: 15px; }
   .panel-kicker, dt { font-size: 10px; margin: 0; }
   .panel-kicker::before { display: none; }
   .hero { padding-bottom: 16px; }
@@ -592,8 +578,6 @@ cite { display: block; margin-top: 36px; color: var(--accent); font: 14px/1.5 va
     --header: 84px;
   }
   .brand { width: 43px; height: 43px; font-size: 22px; }
-  .issue { margin-left: 12px; font-size: 14px; }
-  .issue span { font-size: 10px; }
   nav { padding: 4px; }
   nav a { min-height: 36px; padding-inline: 12px; font-size: 13px; }
   .hero { grid-template-columns: 1fr; row-gap: 28px; padding-bottom: 24px; }
@@ -640,10 +624,8 @@ cite { display: block; margin-top: 36px; color: var(--accent); font: 14px/1.5 va
   .previous-role { font-size: 17px; }
   .previous-role svg { height: 25px; margin-block: 8px 12px; }
   #experience-title span { display: inline; }
-  .experience-section .supporting { max-width: none; margin-top: 14px; }
   .career-item { --space: 22px; }
   .career-list { --indent: 28px; }
-  .career-list::before { bottom: 85px; }
   .contact-links { gap: 16px; }
   .contact-links a { border-radius: 18px; }
   .note-heading h2 { font-size: clamp(42px, 11vw, 62px); }
@@ -655,38 +637,20 @@ cite { display: block; margin-top: 36px; color: var(--accent); font: 14px/1.5 va
 
 @media screen and (max-width: 610px) {
   :root {
-    --header: 70px;
+    --header: 80px;
     --radius: 24px;
     --spacing: 28px;
     --gap: 22px;
     --panel-shadow: -7px -8px 14px -2px #ffffffed, 8px 10px 17px -4px #41466245, inset 1px 1px 1px #ffffffbd;
   }
-  .masthead { top: -59px; }
-  .masthead:has(.brand:focus-visible) { top: 0; }
-  .masthead-inner {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-rows: 59px var(--header);
-    padding-bottom: 0;
-  }
-  .brand { width: 39px; height: 39px; font-size: 20px; align-self: end; margin-bottom: 4px; }
+  .masthead-inner { gap: 14px; }
+  .brand { flex: none; width: 39px; height: 39px; font-size: 20px; }
   .brand::after { width: 4px; height: 4px; }
-  .issue {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    align-self: end;
-    margin: 0 4px 13px 14px;
-    font-size: 15px;
-  }
-  .issue span { font-size: 11px; }
-  nav { grid-column: 1 / -1; width: 100%; justify-content: space-between; gap: 2px; margin-bottom: 9px; }
-  nav a { flex: auto; font-size: 14px; gap: 4px; padding-inline: 8px; min-height: 37px; }
+  nav { gap: 2px; flex: 1; max-width: 360px; }
+  nav a { flex: auto; font-size: 14px; gap: 4px; padding-inline: 6px; min-height: 37px; }
   .hero { padding-top: 31px; row-gap: 24px; padding-bottom: 20px; }
   .architecture { width: 108%; }
-  .site-footer { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 4px 4px 28px; }
-  .status { margin: 0; }
-  .to-top { grid-column: 2; grid-row: 1 / 3; }
+  .site-footer { padding-inline: 4px; }
 }
 
 @media screen and (max-width: 420px) {
@@ -699,7 +663,9 @@ cite { display: block; margin-top: 36px; color: var(--accent); font: 14px/1.5 va
 
 @media screen and (max-width: 375px) {
   :root { --gutter: 13px; --pad: 18px; --spacing: 25px; --radius: 21px; }
-  nav a { padding-inline: 5px; font-size: 13px; }
+  .masthead-inner { gap: 10px; }
+  .brand { width: 34px; height: 34px; font-size: 18px; }
+  nav a { padding-inline: 4px; font-size: 13px; }
   .hero { padding-top: 25px; }
   .hero-intro { font-size: 16px; }
   .hero-role { font-size: 9.25vw; }
@@ -727,14 +693,13 @@ cite { display: block; margin-top: 36px; color: var(--accent); font: 14px/1.5 va
   .section-label span { width: auto; height: auto; font-size: inherit; }
   .architecture { width: 100%; margin: 0; }
   .career-list, .contact-links a, .site-footer { padding: 0; }
-  .career-list::before, .career-item::before, .panel-kicker::before { display: none; }
+  .career-item::after, .career-item::before, .panel-kicker::before { display: none; }
   .contact-links { gap: 0; }
   .career-meta span { font-size: 8pt; }
   .skip-link, nav, .socials, .to-top, .poem-details summary { display: none; }
   .masthead { position: static; box-shadow: none; }
   .masthead-inner { min-height: 0; padding-bottom: 8pt; border-bottom: 1px solid var(--line); }
   .brand { font-size: 22pt; }
-  .issue { display: flex; flex: 1; justify-content: space-between; margin-left: 12pt; padding-left: 12pt; }
   .hero { grid-template-columns: 56% 44%; padding-block: 8pt 0; row-gap: 8pt; }
   .architecture::before, .topic-list li::before { display: none; }
   .panel-kicker, dt, .section-label, .career-meta, .site-footer { font-size: 8pt; }
@@ -753,7 +718,6 @@ cite { display: block; margin-top: 36px; color: var(--accent); font: 14px/1.5 va
     font-size: 10pt;
     line-height: 1.35;
   }
-  .supporting + .supporting { margin-top: 5pt; }
   .topic-list { display: flex; flex-wrap: wrap; gap: 4pt 10pt; margin-top: 9pt; }
   .topic-list li { font-size: 9pt; padding: 0; border: 0; color: var(--accent); }
   .previous-role { font-size: 10pt; }
@@ -771,7 +735,6 @@ cite { display: block; margin-top: 36px; color: var(--accent); font: 14px/1.5 va
   .poem-details::details-content { content-visibility: visible; }
   .poem-details, blockquote { margin: 0; border: 0; }
   blockquote p { font-size: 12pt; line-height: 1.4; color: var(--ink); margin-top: 9pt; }
-  cite { font-size: 10pt; margin-top: 12pt; }
   .contact-section { grid-template-columns: 48% 44%; border-top: 1px solid var(--line); break-inside: avoid; }
   .contact-links a { min-height: 28pt; font-size: 12pt; }
   .site-footer { min-height: 36pt; }
