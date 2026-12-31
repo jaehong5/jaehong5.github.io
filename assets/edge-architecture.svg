@@ -2,9 +2,40 @@
   <title id="title">Example edge software architecture</title>
   <desc id="desc">An edge application uses ROS 2 on embedded Linux and a system on a chip. One ROS 2 node publishes a message via DDS to two subscribers.</desc>
   <style>
-    :root { color: #00784c; }
-    .roles { fill: #465953; font-size: 14px; letter-spacing: 1.5px; font-family: ui-monospace, monospace; }
-    .names { font-family: Arial, Helvetica, "Liberation Sans", sans-serif; fill: #14221e; font-weight: 600; font-size: 24px; letter-spacing: -.85px; }
+    :root {
+      color: #00784c;
+      --label: #42594e;
+      --title: #15231d;
+      --guide: #a5bdaf;
+      --line: #597e6e;
+      --face: #fff;
+      --rim: #bde3d1;
+      --bus: #e1f6ed;
+      --bus-rim: #a1dabe;
+      --os: #f6faf7;
+      --os-line: #799387;
+      --os-rim: #dce9e2;
+      --track: #9cb5a8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color: #6adfac;
+        --label: #9fbeb0;
+        --title: #effbf5;
+        --guide: #416350;
+        --line: #5c9780;
+        --face: #122b22;
+        --rim: #214f3b;
+        --bus: #174635;
+        --bus-rim: #196449;
+        --os: #11281e;
+        --os-line: #659680;
+        --os-rim: #284e3c;
+        --track: #446b55;
+      }
+    }
+    .roles { fill: var(--label); font: 14px ui-monospace, monospace; letter-spacing: 1.45px; }
+    .names { fill: var(--title); font: 600 24px Arial, Helvetica, "Liberation Sans", sans-serif; letter-spacing: -.65px; }
     @media (max-width: 610px) {
       .drawing { transform: translateX(-25px); }
       .labels { transform: translateX(-36px); }
@@ -17,7 +48,7 @@
       .labels { transform: translateX(-74px); }
       .leaders { transform: scaleX(.6); }
       .roles { font-size: 21px; transform: translateY(-3px); }
-      .names { font-size: 33px; transform: translateY(5px); }
+      .names { font-size: 32px; transform: translateY(5px); }
     }
     @media screen and (prefers-reduced-motion: no-preference) {
       #trace:target { display: inline; }
@@ -32,26 +63,31 @@
     }
   </style>
   <defs>
-    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="8" cy="8" r="1" fill="#becfc6"/>
-    </pattern>
-    <radialGradient id="fade">
-      <stop offset=".55" stop-color="white"/>
-      <stop offset="1" stop-color="white" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="perimeter">
-      <rect x="-30" y="-40" width="560" height="560" fill="url(#fade)"/>
-    </mask>
+    <linearGradient id="application" x1="0" y1="0" x2="0.85" y2="1">
+      <stop stop-color="#39ca92"/>
+      <stop offset=".48" stop-color="#009461"/>
+      <stop offset="1" stop-color="#006347"/>
+    </linearGradient>
+    <linearGradient id="bevel">
+      <stop stop-color="#00734f"/>
+      <stop offset=".5" stop-color="#149269"/>
+      <stop offset=".51" stop-color="#006a4a"/>
+      <stop offset="1" stop-color="#004e38"/>
+    </linearGradient>
+    <linearGradient id="substrate" x2="0.75" y2="1">
+      <stop stop-color="#304e43"/>
+      <stop offset="1" stop-color="#102d21"/>
+    </linearGradient>
     <path id="plane" d="M-174 -5L-12 -78Q0 -83.5 12 -78L174 -5Q185 0 174 5L12 78Q0 83.5 -12 78L-174 5Q-185 0 -174 -5Z"/>
     <path id="edge" d="M-179.5 0v7q0 2.5 5.5 5l162 73q12 5.5 24 0l162-73q5.5-2.5 5.5-5V0L0 73Z"/>
     <g id="pin">
-      <circle r="5" fill="#f8f9fb" stroke="currentColor" stroke-width="2"/>
+      <circle r="5" fill="var(--face)" stroke="currentColor" stroke-width="2"/>
       <circle r="1.75" fill="currentColor"/>
     </g>
     <ellipse id="port" rx="9" ry="6" fill="currentColor" stroke="#f4fbf7" stroke-width="2.5"/>
     <g id="node" stroke-width="1.75" stroke="currentColor">
-      <path d="M-22 0v6L0 16 22 6V0" fill="#a9ddc6"/>
-      <path d="M-22 0 0-10 22 0 0 10Z" fill="#fff"/>
+      <path d="M-22 0v6L0 16 22 6V0" fill="var(--rim)"/>
+      <path d="M-22 0 0-10 22 0 0 10Z" fill="var(--face)"/>
     </g>
     <g id="delivery" stroke-linecap="round" stroke-dasharray=".1 110">
       <path class="message" opacity="0" pathLength="100" d="M150 163V238L250 274"/>
@@ -60,44 +96,45 @@
     </g>
   </defs>
   <g class="drawing">
-    <rect width="520" height="480" fill="url(#dots)" mask="url(#perimeter)"/>
-    <path stroke="#b0c6bc" stroke-dasharray="4 5" d="M70 36V432M430 36V432M40 382l108 41M460 382l-108 41M40 94l108-41M460 94 352 53"/>
-    <g transform="translate(250 394) scale(1 .84)" stroke="#14271f" stroke-width="1.6">
+    <path stroke="var(--line)" stroke-width="1.35" d="M62 36h16M70 28v16M422 36h16M430 28v16M62 432h16M70 424v16M422 432h16M430 424v16"/>
+    <path stroke="var(--guide)" stroke-dasharray="4 5" d="M70 36V432M430 36V432M40 382l108 41M460 382l-108 41M40 94l108-41M460 94 352 53"/>
+    <g transform="translate(250 394) scale(1 .84)" stroke="var(--line)" stroke-width="1.6">
       <use href="#edge" fill="#101e19"/>
-      <use href="#plane" fill="#1c352c"/>
+      <use href="#plane" fill="url(#substrate)"/>
       <path stroke="#6f8e81" stroke-width="1.1" d="M-150 0 0 67.6 150 0M-112 0 0 50.5 112 0M-74 0 0 33.35 74 0"/>
+      <path stroke="#83c9a9" stroke-width="6" stroke-dasharray="1 6" d="M-158 18l127 57M158 18L31 75"/>
       <path stroke="#37c88b" stroke-width="2" d="M-131 0 0 59 131 0"/>
       <path stroke="#c4e0d2" stroke-width="2.8" stroke-linecap="round" d="M-96 29h.1m6.8 3h.1m6.8 3h.1"/>
     </g>
-    <g transform="translate(250 316) scale(1 .84)" stroke="#667f74" stroke-width="1.5">
-      <use href="#edge" fill="#dce8e1"/>
-      <use href="#plane" fill="#f8fcfa"/>
-      <g stroke="#a0b9ad" stroke-width="1.2">
+    <g transform="translate(250 316) scale(1 .84)" stroke="var(--os-line)" stroke-width="1.5">
+      <use href="#edge" fill="var(--os-rim)"/>
+      <use href="#plane" fill="var(--os)"/>
+      <g stroke="var(--track)" stroke-width="1.2">
         <path d="M-145 0 0 65.3 145 0M-112.8 0 0 50.8 112.8 0M-80.6 0 0 36.3 80.6 0"/>
         <path d="M-108.75 16.3l32.2-14.5M-72.5 32.65l32.2-14.5M-36.25 49l32.2-14.5
           M36.25 49l-32.2-14.5M72.5 32.65l-32.2-14.5M108.75 16.3l-32.2-14.5"/>
       </g>
     </g>
     <g transform="translate(250 238) scale(1 .84)" stroke="currentColor" stroke-width="1.6">
-      <use href="#edge" fill="#aedfca"/>
-      <use href="#plane" fill="#eaf7f0"/>
+      <use href="#edge" fill="var(--bus-rim)"/>
+      <use href="#plane" fill="var(--bus)"/>
       <path stroke-width="3" d="M-100 0-10 40Q0 45 10 40L100 0"/>
       <use href="#port" x="-100"/>
       <use href="#port" y="43"/>
       <use href="#port" x="100"/>
     </g>
     <g transform="translate(250 160) scale(1 .84)" stroke="currentColor" stroke-width="1.6">
-      <use href="#edge" fill="#ccecdc"/>
-      <use href="#plane" fill="#fff"/>
+      <use href="#edge" fill="var(--rim)"/>
+      <use href="#plane" fill="var(--face)"/>
       <use href="#node" x="-100"/>
       <path fill="currentColor" d="M-120 0-100-9-80 0-100 9Z" stroke="none"/>
       <use href="#node" y="45"/>
       <use href="#node" x="100"/>
     </g>
-    <g transform="translate(250 82) scale(1 .84)" stroke="#005f3d" stroke-width="1.6">
-      <use href="#edge" fill="#005f3d"/>
-      <use href="#plane" fill="currentColor"/>
-      <path stroke="#48b98a" stroke-width="1.2" d="M-152 0 0 -68.5 152 0 0 68.5Z"/>
+    <g transform="translate(250 82) scale(1 .84)" stroke="#168860" stroke-width="1.6">
+      <use href="#edge" fill="url(#bevel)"/>
+      <use href="#plane" fill="url(#application)"/>
+      <path stroke="#a2f8d5" stroke-opacity=".72" stroke-width="1.2" d="M-152 0 0 -68.5 152 0 0 68.5Z"/>
       <path d="M-25 -18-55 0-25 18M25 -18 55 0 25 18M9 -25-9 25" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
     </g>
     <g stroke="currentColor" stroke-width="1.75" stroke-dasharray="4 4">
@@ -106,10 +143,10 @@
     <path fill="currentColor" d="M145 214h10l-5 9zM245 257h10l-5-9zM345 218h10l-5-9z"/>
     <g id="trace" display="none">
       <use href="#delivery" stroke="white" stroke-width="13"/>
-      <use href="#delivery" stroke="#00442d" stroke-width="8"/>
+      <use href="#delivery" stroke="#005336" stroke-width="8"/>
     </g>
     <g transform="translate(430 0)">
-      <path class="leaders" stroke="#687d74" stroke-width="1.4" d="M0 82h52M0 160h52M0 238h52M0 316h52M0 394h52"/>
+      <path class="leaders" stroke="var(--line)" stroke-width="1.4" d="M0 82h52M0 160h52M0 238h52M0 316h52M0 394h52"/>
     </g>
     <use href="#pin" x="430" y="82"/>
     <use href="#pin" x="430" y="160"/>
